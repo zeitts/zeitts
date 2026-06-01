@@ -1,62 +1,6 @@
-// ── Hero ──────────────────────────────────────────────────────
-document.getElementById('hero-name').textContent = bio.name;
-document.getElementById('hero-title').textContent = bio.title;
-document.getElementById('hero-tagline').textContent = bio.tagline;
-document.getElementById('hero-github').href = bio.github;
-document.getElementById('hero-email').href = `mailto:${bio.email}`;
+const contactApiUrl = "https://mkmivua3t9.execute-api.us-east-1.amazonaws.com";
 
-// ── About ─────────────────────────────────────────────────────
-const photoEl = document.getElementById('about-photo');
-photoEl.alt = `Portrait of ${bio.name}`;
-photoEl.src = bio.photo;
-photoEl.onerror = () => { photoEl.style.display = 'none'; };
-
-const aboutText = document.getElementById('about-text');
-bio.about.forEach(para => {
-  const p = document.createElement('p');
-  p.textContent = para;
-  aboutText.appendChild(p);
-});
-
-// ── Timeline helper ───────────────────────────────────────────
-function buildTimeline(items, listId, { roleKey, subKey, collapseAfter = Infinity }) {
-  const list = document.getElementById(listId);
-  items.forEach((item, i) => {
-    const li = document.createElement('li');
-    li.className = 'timeline-item';
-    li.style.transitionDelay = `${i * 80}ms`;
-    if (i >= collapseAfter) li.classList.add('mobile-hidden');
-
-    const raw = item.description ?? item.notes;
-    let descHtml = '';
-    if (Array.isArray(raw)) {
-      descHtml = `<ul class="timeline-bullets">${raw.map(b => `<li>${b}</li>`).join('')}</ul>`;
-    } else if (raw) {
-      descHtml = `<p class="timeline-desc">${raw}</p>`;
-    }
-
-    li.innerHTML = `
-      <div class="timeline-role">${item[roleKey]}</div>
-      <div class="timeline-company">${item[subKey]}</div>
-      <div class="timeline-period">${item.period}</div>
-      ${descHtml}
-    `;
-    list.appendChild(li);
-  });
-}
-
-buildTimeline(experience, 'experience-timeline', {
-  roleKey: 'role',
-  subKey: 'company',
-  collapseAfter: 2,
-});
-
-buildTimeline(education, 'education-timeline', {
-  roleKey: 'degree',
-  subKey: 'institution',
-});
-
-// Experience see-more toggle (mobile only)
+// ── Experience see-more toggle (mobile only) ──────────────────
 const expSeeMore = document.createElement('button');
 expSeeMore.className = 'see-more-btn';
 expSeeMore.textContent = 'See more';
@@ -71,18 +15,14 @@ expSeeMore.addEventListener('click', () => {
 // ── Projects ──────────────────────────────────────────────────
 const grid      = document.getElementById('projects-grid');
 const filtersEl = document.getElementById('projects-filters');
+const projectCards = [...document.querySelectorAll('#projects-grid .project-card:not(.project-card--more)')];
 
-// Collect unique tags in the order they first appear
-const allTags = [...new Set(projects.flatMap(p => p.tags))];
+// Derive unique tags in first-appearance order from hardcoded data-tags attributes
+const allTags = [...new Set(projectCards.flatMap(card => card.dataset.tags.split(',')))];
 
-// Build filter pills
-const makeAllBtn = () => {
-  const btn = document.createElement('button');
-  btn.className = 'filter-pill active';
-  btn.textContent = 'All';
-  return btn;
-};
-const allBtn = makeAllBtn();
+const allBtn = document.createElement('button');
+allBtn.className = 'filter-pill active';
+allBtn.textContent = 'All';
 filtersEl.appendChild(allBtn);
 
 allTags.forEach(tag => {
@@ -92,33 +32,7 @@ allTags.forEach(tag => {
   filtersEl.appendChild(btn);
 });
 
-// Build project cards
-const MOBILE_PROJECT_LIMIT = 3;
-const projectCards = [];
-projects.forEach((proj, i) => {
-  const card = document.createElement('div');
-  card.className = 'project-card';
-  card.style.transitionDelay = `${i * 80}ms`;
-  card.dataset.tags = proj.tags.map(t => t.toLowerCase()).join(',');
-  if (i >= MOBILE_PROJECT_LIMIT) card.classList.add('mobile-hidden');
-
-  const tagHtml = proj.tags.map(t => `<span class="tag">${t}</span>`).join('');
-  const linkHtml = [
-    proj.url  ? `<a href="${proj.url}" target="_blank" rel="noopener">GitHub →</a>` : '',
-    proj.demo ? `<a href="${proj.demo}" target="_blank" rel="noopener">Live demo →</a>` : '',
-  ].filter(Boolean).join('');
-
-  card.innerHTML = `
-    <div class="project-name">${proj.name}</div>
-    <p class="project-desc">${proj.description}</p>
-    <div class="project-tags">${tagHtml}</div>
-    ${linkHtml ? `<div class="project-links">${linkHtml}</div>` : ''}
-  `;
-  grid.appendChild(card);
-  projectCards.push(card);
-});
-
-// Projects see-more toggle (mobile only) — sits inside grid spanning full width
+// Projects see-more toggle (mobile only)
 const projSeeMore = document.createElement('button');
 projSeeMore.className = 'see-more-btn see-more-btn--grid';
 projSeeMore.textContent = 'See more projects';
@@ -127,23 +41,10 @@ grid.appendChild(projSeeMore);
 projSeeMore.addEventListener('click', () => {
   const open = projSeeMore.classList.toggle('open');
   projectCards.forEach((card, i) => {
-    if (i >= MOBILE_PROJECT_LIMIT) card.classList.toggle('mobile-show', open);
+    if (i >= 3) card.classList.toggle('mobile-show', open);
   });
   projSeeMore.textContent = open ? 'See less' : 'See more projects';
 });
-
-// "More on GitHub" card — always visible, immune to filtering
-const moreCard = document.createElement('a');
-moreCard.href = bio.github;
-moreCard.target = '_blank';
-moreCard.rel = 'noopener';
-moreCard.className = 'project-card project-card--more';
-moreCard.innerHTML = `
-  <div class="project-name">More on GitHub</div>
-  <p class="project-desc">Browse all my repositories and contributions.</p>
-  <div class="more-arrow">→</div>
-`;
-grid.appendChild(moreCard);
 
 // Filter logic (desktop only — pills are hidden on mobile)
 filtersEl.addEventListener('click', e => {
@@ -156,31 +57,15 @@ filtersEl.addEventListener('click', e => {
   const selected = pill.textContent === 'All' ? null : pill.textContent.toLowerCase();
 
   projectCards.forEach(card => {
-    const match = !selected || card.dataset.tags.split(',').includes(selected);
+    const match = !selected || card.dataset.tags.toLowerCase().split(',').includes(selected);
     card.style.display = match ? '' : 'none';
   });
 });
 
-// ── Contact links ─────────────────────────────────────────────
-const contactLinks = document.getElementById('contact-links');
-const links = [
-  { label: 'GitHub', href: bio.github },
-  { label: 'Email', href: `mailto:${bio.email}` },
-  ...(bio.linkedin ? [{ label: 'LinkedIn', href: bio.linkedin }] : []),
-];
-links.forEach(({ label, href }) => {
-  const a = document.createElement('a');
-  a.href = href;
-  a.textContent = label;
-  a.className = 'btn btn-outline';
-  if (!href.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; }
-  contactLinks.appendChild(a);
-});
-
 // ── Contact form ──────────────────────────────────────────────
-const form     = document.getElementById('contact-form');
+const form      = document.getElementById('contact-form');
 const submitBtn = document.getElementById('cf-submit');
-const status   = document.getElementById('cf-status');
+const status    = document.getElementById('cf-status');
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -222,9 +107,12 @@ form.addEventListener('submit', async e => {
     });
 
     if (res.ok) {
-      status.textContent = 'Message sent! I\'ll get back to you soon.';
+      status.textContent = "Message sent! I'll get back to you soon.";
       status.className = 'form-status success';
       form.reset();
+    } else if (res.status === 429) {
+      status.textContent = 'You already sent a message recently — please wait a minute and try again.';
+      status.className = 'form-status error';
     } else {
       throw new Error('Server error');
     }

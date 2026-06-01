@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicolas Macias</title>
-  <meta name="description" content="Software engineer portfolio — Nicolas Macias" />
+  <title>Nicolas Macias — Senior Backend Engineer & Cloud Architect</title>
+  <meta name="description" content="Senior Backend Engineer & Cloud Architect based in Medellín, Colombia. 6+ years building scalable Node.js and AWS systems for Disney, Warner Bros. Discovery, and more." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
@@ -25,12 +25,12 @@
   <section id="hero" class="hero">
     <div class="hero-inner">
       <p class="hero-eyebrow">hey, I'm</p>
-      <h1 id="hero-name"></h1>
-      <p id="hero-title" class="hero-title"></p>
-      <p id="hero-tagline" class="hero-tagline"></p>
+      <h1 id="hero-name">Nicolas Macias</h1>
+      <p id="hero-title" class="hero-title">Senior Backend Engineer &amp; Cloud Architect</p>
+      <p id="hero-tagline" class="hero-tagline">I build backends that don't break — and games that do.</p>
       <div class="hero-links">
-        <a id="hero-github" href="#" target="_blank" rel="noopener" class="btn">GitHub</a>
-        <a id="hero-email" href="#" class="btn btn-outline">Get in touch</a>
+        <a id="hero-github" href="https://github.com/zeittgeist" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <a id="hero-email" href="mailto:nicolas199913@hotmail.com" class="btn btn-outline">Get in touch</a>
       </div>
     </div>
     <div class="hero-blob" aria-hidden="true"></div>
@@ -40,26 +40,168 @@
     <h2 class="section-title">About</h2>
     <div class="about-grid">
       <div class="about-photo-wrap">
-        <img id="about-photo" src="photo.jpg" alt="Portrait of Nicolas Macias" class="about-photo" />
+        <img id="about-photo" src="assets/photo.jpg" alt="Portrait of Nicolas Macias" class="about-photo"
+             onerror="this.style.display='none'" />
       </div>
-      <div id="about-text" class="about-text"></div>
+      <div id="about-text" class="about-text">
+        <p>I'm a Senior Software Engineer based in Medellín, Colombia, with 6+ years designing highly scalable backend systems and event-driven cloud infrastructure. I specialize in Node.js, TypeScript, and the AWS ecosystem, and I've spent most of my career at Globant as a consultant for teams at Disney, Warner Bros. Discovery, and others.</p>
+        <p>I've built systems that process millions of media distribution workflows daily, architected async pipelines with Kafka, SQS, and DynamoDB at scale, and helped teams ship faster with better CI/CD and AI-assisted tooling.</p>
+        <p>When I'm not in production code, I make games. Every year I join the Global Game Jam with a tight crew in Medellín and build something weird and fun in 48 hours.</p>
+      </div>
     </div>
   </section>
 
   <section id="experience" class="section section-alt">
     <h2 class="section-title">Experience</h2>
-    <ol id="experience-timeline" class="timeline"></ol>
+    <ol id="experience-timeline" class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-role">Software Engineer — Warner Bros. Discovery AdTech</div>
+        <div class="timeline-company">Globant</div>
+        <div class="timeline-period">Jan 2026 – Mar 2026</div>
+        <ul class="timeline-bullets">
+          <li>Built CLI tools in Golang that cut manual data-creation workflows from days down to under 5 minutes.</li>
+          <li>Integrated AI-driven tooling (Gemini CLI, Claude Code) with custom agents and skills to automate team workflows.</li>
+          <li>Led AWS cost optimization and data retention investigations, producing docs to guide future infrastructure scaling.</li>
+          <li>Managed deployments and infrastructure with Kubernetes and Terraform.</li>
+        </ul>
+      </li>
+      <li class="timeline-item">
+        <div class="timeline-role">Software Engineer — Disney SIP CO</div>
+        <div class="timeline-company">Globant</div>
+        <div class="timeline-period">Oct 2022 – Dec 2025</div>
+        <ul class="timeline-bullets">
+          <li>Designed and maintained high-concurrency cloud applications (Node.js + AWS) for media distribution workflows processing ~3M runs daily.</li>
+          <li>Modernized infrastructure with Terraform and Docker, unifying tooling and significantly reducing technical debt.</li>
+          <li>Architected async communication using Kafka, AWS SQS, and SNS for background workflow orchestration.</li>
+          <li>Guaranteed data consistency and idempotency across distributed microservices with MongoDB and DynamoDB.</li>
+        </ul>
+      </li>
+      <li class="timeline-item mobile-hidden">
+        <div class="timeline-role">Software Engineer — Tyco CCaaS &amp; Weld North Lectura</div>
+        <div class="timeline-company">Globant</div>
+        <div class="timeline-period">Dec 2020 – Oct 2022</div>
+        <ul class="timeline-bullets">
+          <li>Led development and prototyping of a command-center streaming platform using React and Redux.</li>
+          <li>Established code review standards and adopted Lerna for efficient monorepo management.</li>
+          <li>Maintained React/Angular distributed apps, improving stability with Jest and contributing to a cross-product rebrand.</li>
+        </ul>
+      </li>
+      <li class="timeline-item mobile-hidden">
+        <div class="timeline-role">Full Stack Developer</div>
+        <div class="timeline-company">Creci</div>
+        <div class="timeline-period">Nov 2019 – Dec 2020</div>
+        <ul class="timeline-bullets">
+          <li>Engineered the core credit-request workflow with Node.js and Angular; S3 uploads automatically triggered AWS Textract for seamless document analysis.</li>
+          <li>Built real-time session tracking with Redis and DynamoDB to improve UX and funnel conversion.</li>
+          <li>Developed on-demand CSV report generation via MySQL and AWS Lambda for internal business analysts.</li>
+        </ul>
+      </li>
+    </ol>
   </section>
 
   <section id="education" class="section">
     <h2 class="section-title">Education</h2>
-    <ol id="education-timeline" class="timeline"></ol>
+    <ol id="education-timeline" class="timeline">
+      <li class="timeline-item">
+        <div class="timeline-role">BS, Informatic Engineering</div>
+        <div class="timeline-company">Politécnico Jaime Isaza Cadavid</div>
+        <div class="timeline-period">Jan 2017 – Sep 2023</div>
+        <p class="timeline-desc">Medellín, Colombia</p>
+      </li>
+    </ol>
   </section>
 
   <section id="projects" class="section section-alt">
     <h2 class="section-title">Projects</h2>
     <div id="projects-filters" class="projects-filters"></div>
-    <div id="projects-grid" class="projects-grid"></div>
+    <div id="projects-grid" class="projects-grid">
+      <div class="project-card" data-tags="Go,PostgreSQL,JWT,Docker,Auth">
+        <div class="project-name">author</div>
+        <p class="project-desc">A self-hostable user &amp; access management server. Manage users, groups, and permissions with JWT RS256 auth, PostgreSQL read/write pools, and zero vendor lock-in. Designed to scale horizontally.</p>
+        <div class="project-tags">
+          <span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">Docker</span><span class="tag">Auth</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zeittgeist/author" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card" data-tags="Go,Blockchain,Distributed Systems,REST API,Docker,Kubernetes">
+        <div class="project-name">blockchain-voter</div>
+        <p class="project-desc">A distributed, tamper-proof voting API backed by a custom proof-of-work blockchain. Nodes gossip transactions across a P2P network, votes are SHA-256 anonymized, and the chain is deployable on Kubernetes with auto-join via StatefulSet and headless service DNS.</p>
+        <div class="project-tags">
+          <span class="tag">Go</span><span class="tag">Blockchain</span><span class="tag">Distributed Systems</span><span class="tag">REST API</span><span class="tag">Docker</span><span class="tag">Kubernetes</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zeittgeist/blockchain-voter" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card" data-tags="React,TypeScript,SCSS,Docker">
+        <div class="project-name">vote-platform</div>
+        <p class="project-desc">A full-stack electoral voting platform frontend. Voters authenticate, cast their vote, and see live results. Includes a separate admin dashboard for managing candidates. Built with React and TypeScript, containerized with Docker and nginx.</p>
+        <div class="project-tags">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">SCSS</span><span class="tag">Docker</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zeittgeist/vote-platform" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card mobile-hidden" data-tags="Go,Algorithms,Competitive Programming">
+        <div class="project-name">kickstart</div>
+        <p class="project-desc">My archive of Google Kickstart competition solutions, organized by round. Built to practice algorithmic thinking and grow a library of reusable Go utilities.</p>
+        <div class="project-tags">
+          <span class="tag">Go</span><span class="tag">Algorithms</span><span class="tag">Competitive Programming</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zeittgeist/kickstart" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card mobile-hidden" data-tags="React,JavaScript,CSS">
+        <div class="project-name">transactions</div>
+        <p class="project-desc">A small React app for managing and visualizing financial transactions. A focused frontend exercise in component design and state management.</p>
+        <div class="project-tags">
+          <span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/zeittgeist/transactions" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card mobile-hidden" data-tags="Unity,C#,Game Jam,Mobile,Android">
+        <div class="project-name">Kamaina</div>
+        <p class="project-desc">GGJ 2026. A mobile game (Android) built in 48 hours with a small crew in Medellín. I handled programming alongside Sergio Rojas, with art by Sofía Montoya &amp; David Ballesteros.</p>
+        <div class="project-tags">
+          <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game Jam</span><span class="tag">Mobile</span><span class="tag">Android</span>
+        </div>
+        <div class="project-links">
+          <a href="https://soyelchecho.github.io/GlobalGameJam2026/" target="_blank" rel="noopener">GitHub →</a>
+          <a href="https://soyelchecho.github.io/GlobalGameJam2026/" target="_blank" rel="noopener">Live demo →</a>
+        </div>
+      </div>
+      <div class="project-card mobile-hidden" data-tags="Unity,C#,Game Jam,2.5D,Puzzle">
+        <div class="project-name">Pezcuela: La venganza</div>
+        <p class="project-desc">GGJ 2025 · Theme: Bubble. Bobby, a small fish who failed his underwater school exam, escapes to confront the bullies who wronged him. A 2.5D puzzle built in 48 hours.</p>
+        <div class="project-tags">
+          <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game Jam</span><span class="tag">2.5D</span><span class="tag">Puzzle</span>
+        </div>
+        <div class="project-links">
+          <a href="https://globalgamejam.org/games/2025/pescuela-la-venganza-0" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card mobile-hidden" data-tags="Unity,C#,FMOD,Game Jam,Platformer">
+        <div class="project-name">MoonLaugh</div>
+        <p class="project-desc">GGJ 2024 · Theme: Make Me Laugh. Enchanted playing cards escape a circus to reach the Moon for one final show. A chaotic, joyful card-based platformer.</p>
+        <div class="project-tags">
+          <span class="tag">Unity</span><span class="tag">C#</span><span class="tag">FMOD</span><span class="tag">Game Jam</span><span class="tag">Platformer</span>
+        </div>
+        <div class="project-links">
+          <a href="https://globalgamejam.org/games/2024/moonlaugh-6" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <a href="https://github.com/zeittgeist" target="_blank" rel="noopener" class="project-card project-card--more">
+        <div class="project-name">More on GitHub</div>
+        <p class="project-desc">Browse all my repositories and contributions.</p>
+        <div class="more-arrow">→</div>
+      </a>
+    </div>
   </section>
 
   <section id="contact" class="section contact-section">
@@ -87,14 +229,17 @@
       </div>
     </form>
 
-    <div id="contact-links" class="contact-links"></div>
+    <div class="contact-links">
+      <a href="https://github.com/zeittgeist" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <a href="mailto:nicolas199913@hotmail.com" class="btn btn-outline">Email</a>
+      <a href="https://linkedin.com/in/nicolasmaciasc" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+    </div>
   </section>
 
   <footer class="site-footer">
     <p>Built with plain HTML, CSS &amp; JS &middot; Hosted on GitHub Pages</p>
   </footer>
 
-  <script src="data.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

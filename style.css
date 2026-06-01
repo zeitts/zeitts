@@ -319,7 +319,7 @@ nav a:hover, nav a.active { color: var(--accent); text-decoration: none; }
   border-radius: 99px;
   border: 2px solid rgba(108,99,255,.22);
   background: transparent;
-  color: var(--text-muted);
+  color: #5c5c78;
   cursor: pointer;
   transition: border-color .18s, color .18s, background .18s;
   letter-spacing: .02em;
