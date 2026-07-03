@@ -23,11 +23,11 @@ Software Engineer with experience developing large-scale systems in the financia
 
 ## Beyond work
 
-💻 [Google Kick Start](https://github.com/zeittgeist/kickstart) coding challenges in **Go** · 🎮 [Global Game Jam](https://globalgamejam.org/users/zeitgeist) games with **C#** and **Unity**
+💻 [Google Kick Start](https://github.com/zeitts/kickstart) coding challenges in **Go** · 🎮 [Global Game Jam](https://globalgamejam.org/users/zeitgeist) games with **C#** and **Unity**
 
 🤖 Robotics enthusiast · 🐧 Linux enthusiast · ⛓️ Blockchain enthusiast · 🕹️ Game development enthusiast
 
 ---
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nicolasmaciasc/)
-[![Website](https://img.shields.io/badge/Website-000000?style=flat&logo=github&logoColor=white)](https://zeittgeist.github.io/zeittgeist/)
+[![Website](https://img.shields.io/badge/Website-000000?style=flat&logo=github&logoColor=white)](https://zeitts.github.io/zeitts/)
