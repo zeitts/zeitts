@@ -1,4 +1,4 @@
-# Zeittgeist
+# Zeitt
 
 Software Engineer from Colombia 🇨🇴  since 2019
 
