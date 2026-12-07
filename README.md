@@ -8,9 +8,13 @@ Software Engineer from Colombia 🇨🇴  since 2019
 
 Software Engineer with experience developing large-scale systems in the financial and entertainment industries.
 
-- 🔭 Currently at **[Globant](https://www.globant.com/)** for **Warner Bros. Discovery**
-- 🏢 Previously at **Disney Media & Entertainment Distribution**, **Imagine Learning**, **Johnson Controls**, and **Creci**
-- 🎓 Computer Software Engineering
+- Currently at **[Telly](https://www.telly.com/)** 
+- Former engineer @ **[Globant](https://www.globant.com/)** for:
+    - Warner Bros. Discovery
+    - Disney Media & Entertainment Distribution
+    - Imagine Learning
+    - Johnson Controls
+- Sofware engineer @ Creci
 
 ---
 
